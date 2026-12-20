@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050507" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='.32' cy='.28' r='.75'%3E%3Cstop offset='0' stop-color='%23fff'/%3E%3Cstop offset='.2' stop-color='%239bd8ff'/%3E%3Cstop offset='.48' stop-color='%232997ff'/%3E%3Cstop offset='.78' stop-color='%234a3df0'/%3E%3Cstop offset='1' stop-color='%23180f45'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='15' fill='%23050507'/%3E%3Ccircle cx='32' cy='32' r='20' fill='url(%23g)'/%3E%3C/svg%3E"
+    />
+    <meta
+      name="description"
+      content="Orbit is a scroll-driven 3D journey built with Three.js and TypeScript. Five live WebGL scenes — a sculpture, a materials lab, an orrery, an instance field and a portal — you can orbit and inspect."
+    />
+    <title>Orbit — Interfaces with depth.</title>
+  </head>
+  <body>
+    <div id="stage" aria-hidden="true"></div>
+    <div class="scrim" aria-hidden="true"></div>
+
+    <div class="loader" data-loader>
+      <div class="loader__ring" aria-hidden="true"></div>
+      <p class="loader__label" data-loader-label>Assembling scene…</p>
+    </div>
+
+    <div class="progress" aria-hidden="true"><span data-progress></span></div>
+
+    <header class="header" data-header>
+      <a class="brand" href="#overview">
+        <span class="brand__mark" aria-hidden="true"></span>
+        Orbit
+      </a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#overview" data-nav-link>Overview</a>
+        <a href="#materials" data-nav-link>Materials</a>
+        <a href="#motion" data-nav-link>Motion</a>
+        <a href="#performance" data-nav-link>Performance</a>
+      </nav>
+      <a class="button button--small header__cta" href="#cta">Start building</a>
+    </header>
+
+    <nav class="rail" aria-label="Scene stations">
+      <a href="#overview" data-station-dot class="is-active" aria-label="Scene 1: Sculpture">
+        <span class="rail__dot" aria-hidden="true"></span>
+        <em>Sculpture</em>
+      </a>
+      <a href="#materials" data-station-dot aria-label="Scene 2: Materials">
+        <span class="rail__dot" aria-hidden="true"></span>
+        <em>Materials</em>
+      </a>
+      <a href="#motion" data-station-dot aria-label="Scene 3: Orrery">
+        <span class="rail__dot" aria-hidden="true"></span>
+        <em>Orrery</em>
+      </a>
+      <a href="#performance" data-station-dot aria-label="Scene 4: Instance field">
+        <span class="rail__dot" aria-hidden="true"></span>
+        <em>Instance field</em>
+      </a>
+      <a href="#cta" data-station-dot aria-label="Scene 5: Portal">
+        <span class="rail__dot" aria-hidden="true"></span>
+        <em>Portal</em>
+      </a>
+    </nav>
+
+    <main>
+      <section class="section hero" id="overview" data-section>
+        <div class="hero__copy" data-reveal>
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Three.js · TypeScript · Vite</p>
+          <h1>Interfaces<br />with <em>depth.</em></h1>
+          <p class="lede">
+            Five live WebGL scenes, one continuous camera flight. Scroll through a sculpture, a materials lab, an
+            orrery, an instance field and a portal — then drag to orbit any of them.
+          </p>
+          <div class="actions">
+            <a class="button" href="#materials">Start the journey</a>
+            <a class="button button--ghost" href="#performance">See the numbers</a>
+          </div>
+          <dl class="stats">
+            <div><dt>05</dt><dd>Live 3D scenes</dd></div>
+            <div><dt>1.9k</dt><dd>Instanced objects</dd></div>
+            <div><dt>60</dt><dd>Frames per second target</dd></div>
+          </dl>
+        </div>
+        <div class="scroll-hint" aria-hidden="true">
+          <span></span>
+          Scroll
+        </div>
+      </section>
+
+      <section class="section section--spotlight" id="materials" data-section>
+        <div class="section__stack">
+          <div class="section__copy" data-reveal>
+            <p class="kicker">01 — Materials</p>
+            <h2>Every surface,<br />considered.</h2>
+            <p>
+              Five spheres float above a lathe-turned pedestal, each built from a different physical material.
+              Glass refracts a gold armillary. Chrome mirrors the studio. Iridescence shifts with every degree
+              of view.
+            </p>
+            <dl class="specs">
+              <div><dt>Glass</dt><dd>Transmission 1.0 · IOR 1.5 · cyan absorption</dd></div>
+              <div><dt>Chrome</dt><dd>Metalness 1.0 · roughness 0.05 · pure reflection</dd></div>
+              <div><dt>Iridescent</dt><dd>Clearcoat · thin-film interference 120–520 nm</dd></div>
+            </dl>
+          </div>
+          <div class="panel" data-reveal data-tilt>
+            <p class="panel__label">glass.ts</p>
+            <pre><code><span class="tok-key">new</span> MeshPhysicalMaterial({
+  color: <span class="tok-num">0xf4fbff</span>,
+  transmission: <span class="tok-num">1</span>,
+  thickness: <span class="tok-num">1.6</span>,
+  ior: <span class="tok-num">1.5</span>,
+  roughness: <span class="tok-num">0.015</span>,
+  clearcoat: <span class="tok-num">1</span>,
+  attenuationColor: <span class="tok-num">0x4fd1ff</span>,
+  attenuationDistance: <span class="tok-num">3.2</span>,
+})</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--spotlight" id="motion" data-section>
+        <div class="section__stack">
+          <div class="section__copy" data-reveal>
+            <p class="kicker">02 — Motion</p>
+            <h2>Scroll is<br />the timeline.</h2>
+            <p>
+              The camera travels between five stations on keyframed legs, eased with a cubic curve and damped
+              every frame. At the orrery, scrolling also pushes time forward — the planets accelerate as you
+              move down the page.
+            </p>
+            <dl class="specs">
+              <div><dt>Flight</dt><dd>Five keyframed stations · cubic easing</dd></div>
+              <div><dt>Orbits</dt><dd>Elapsed time plus scroll progress</dd></div>
+              <div><dt>Inspect</dt><dd>Drag to orbit · double-click or Esc to reset</dd></div>
+            </dl>
+          </div>
+          <div class="panel" data-reveal data-tilt>
+            <p class="panel__label">cameraRig.ts</p>
+            <pre><code><span class="tok-key">const</span> eased = easeInOutCubic(local);
+desiredPosition.lerpVectors(
+  from.position, to.position, eased,
+);
+offset.subVectors(desiredPosition, desiredTarget);
+offset.applyAxisAngle(WORLD_UP, -orbit.x);
+offset.applyAxisAngle(WORLD_RIGHT, -orbit.y);
+smoothPosition.lerp(desiredPosition, alpha);</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--spotlight section--field" id="performance" data-section>
+        <div class="section__stack section__stack--wide">
+          <div class="section__head" data-reveal>
+            <p class="kicker">03 — Performance</p>
+            <h2>Sixty frames.<br />No excuses.</h2>
+            <p>
+              The dune field is 1,296 rounded wave bars updated every frame inside a single
+              <code>InstancedMesh</code>. Each bar carries its own vertical gradient while the crest colour
+              shifts per instance. The portal's shard rings add 60 more in three draw calls.
+            </p>
+          </div>
+          <div class="metrics" data-reveal>
+            <article class="metric" data-tilt>
+              <strong class="metric__value">1,296</strong>
+              <h3>Instanced bars</h3>
+              <p>One draw call for the full wave field, with matrices and crest colours written straight into the instance buffers.</p>
+            </article>
+            <article class="metric" data-tilt>
+              <strong class="metric__value">2×</strong>
+              <h3>Pixel ratio cap</h3>
+              <p>Rendering stops at 2× pixel ratio, so 4K displays never quietly quadruple the fill cost.</p>
+            </article>
+            <article class="metric" data-tilt>
+              <strong class="metric__value">4</strong>
+              <h3>Post passes</h3>
+              <p>Bloom, vignette, film grain and output — chained in a single <code>EffectComposer</code>.</p>
+            </article>
+            <article class="metric" data-tilt>
+              <strong class="metric__value">0</strong>
+              <h3>Leaked resources</h3>
+              <p>Off-screen stations switch off, <code>ResizeObserver</code> handles layout, and every resource is disposed on unload.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--spotlight cta" id="cta" data-section>
+        <div class="cta__inner" data-reveal data-tilt>
+          <p class="kicker">04 — Portal</p>
+          <h2>Ship a scene,<br />not a slideshow.</h2>
+          <p class="lede">
+            Drift the gate, orbit the crystals, swap in your own GLTF model — the rig keeps working. Five
+            stations, one canvas.
+          </p>
+          <div class="actions">
+            <a class="button" href="https://threejs.org/docs/" target="_blank" rel="noreferrer">
+              Three.js docs
+            </a>
+            <a class="button button--ghost" href="#overview">Back to top</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="orbit-hint" aria-hidden="true">
+      <span class="orbit-hint__mouse"></span>
+      Drag to orbit <i>·</i> Double-click to reset
+    </div>
+
+    <footer class="footer">
+      <p>Orbit — built with Three.js, TypeScript and Vite.</p>
+      <p>© <span data-year>2026</span> Orbit Labs</p>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
